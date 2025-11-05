@@ -1,0 +1,75 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0d1117; /* Fond sombre */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+
+h1 {
+  color: #5c9de3;
+  margin-bottom: 30px;
+}
+
+#generator-box {
+  background-color: #1a1a2e;
+  box-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+  width: 90%;
+  max-width: 500px;
+}
+
+#password-display {
+  display: block;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #28a745; /* Vert pour le mot de passe */
+  padding: 10px;
+  border: 2px dashed #ccc;
+  text-align: center;
+  margin: 15px 0;
+  word-wrap: break-word; /* Pour les très longs mots de passe */
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1em;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: #eee;
+  margin: 20px 0;
+}
+
+/* Styles pour les groupes d'options */
+.control-group,
+.options-group {
+  margin-bottom: 15px;
+}
+
+.options-group div {
+  margin-bottom: 8px;
+}
+
+/* Style de l'affichage de force */
+#strength-display {
+  font-weight: bold;
+}
