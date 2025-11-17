@@ -149,13 +149,20 @@ function toggleCode(button) {
   }
 }
 
-// Initialisation au chargement de la page
-// Lance le setPasswordLength et updateOptions pour initialiser les variables
+// --- INITIALISATION AU CHARGEMENT DE LA PAGE (CORRIGÉE) ---
+
 window.onload = function () {
-  if (document.getElementById("length-input")) {
+  // Vérifie si l'élément principal d'affichage du générateur existe.
+  // Cette condition est VRAIE sur index.html et FAUSSE sur page_X.html
+  const passwordDisplay = document.getElementById("password-display");
+
+  if (passwordDisplay) {
+    // Le code du générateur ne s'exécute que sur la page de démonstration.
     setPasswordLength();
     updateOptions();
+    generatePassword();
   }
-  // Génère un premier mot de passe pour que la page ne soit pas vide
-  generatePassword();
+
+  // Note: La fonction toggleCode() n'a pas besoin d'être conditionnée,
+  // car elle est appelée par l'utilisateur via onclick uniquement si les boutons existent.
 };

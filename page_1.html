@@ -22,19 +22,19 @@
       <section id="project-setup">
         <h2>1.1 Préparation du Projet (HTML)</h2>
         <p>
-          Créez le dossier et les fichiers nécessaires (`index.html` et
-          `script.js`). Ajoutez ensuite les éléments DOM suivants dans le
-          `&lt;body&gt;` de `index.html` :
+          Créez le dossier et les fichiers nécessaires ('<b>index.html</b>' et
+          '<b>script.js</b>'). Ajoutez ensuite les éléments DOM suivants dans le
+          '<b>&lt;body&gt;</b>' de '<b>index.html</b>' :
         </p>
         <ol>
-          <li>Un titre `&lt;h1&gt;`.</li>
+          <li>Un titre '<b>&lt;h1&gt;</b>'.</li>
           <li>
-            Un élément d'affichage du résultat (`&lt;span&gt;`) avec l'ID
-            `password-display`.
+            Un élément d'affichage du résultat ('<b>&lt;span&gt;</b>') avec l'ID
+            '<b>password-display</b>'.
           </li>
           <li>
             Un bouton de génération avec l'événement
-            `onclick="generatePassword()"`.
+            '<b>onclick="generatePassword()"</b>'.
           </li>
         </ol>
 
@@ -44,7 +44,7 @@
             [ + ] Indice de syntaxe pour les éléments HTML
           </button>
           <div class="code-content">
-            <p>Rappelez-vous d'utiliser l'ID et l'événement `onclick` :</p>
+            <p>Rappelez-vous d'utiliser l'ID et l'événement 'onclick' :</p>
             <pre>
 <code>&lt;span id="password-display"&gt;...&lt;/span&gt;
 &lt;button onclick="generatePassword()"&gt;Générer&lt;/button&gt;</code></pre>
@@ -57,24 +57,27 @@
       <section id="simple-char-generation">
         <h2>1.2 Génération du Caractère Simple</h2>
         <p>
-          Déclarez la fonction `generatePassword()` dans `script.js`. Commencez
-          par récupérer l'élément d'affichage et faites-lui afficher un texte
-          simple pour vérifier le fonctionnement du bouton.
+          Déclarez la fonction '<b>generatePassword()</b>' dans
+          '<b>script.js</b>'. Commencez par récupérer l'élément d'affichage et
+          faites-lui afficher un texte simple pour vérifier le fonctionnement du
+          bouton.
         </p>
 
         <p>
           Ensuite, modifiez cette fonction pour qu'elle affiche un caractère
-          **minuscule aléatoire** :
+          <b>minuscule aléatoire</b> :
         </p>
         <ol>
-          <li>Utilisez `Math.random()` pour obtenir un nombre entre 0 et 1.</li>
           <li>
-            Les minuscules vont de l'ASCII 97 ('a') à 122 ('z'). Vous aurez
-            besoin d'un calcul d'offset pour cibler cet intervalle.
+            Utilisez '<b>Math.random()</b>' pour obtenir un nombre entre 0 et 1.
           </li>
           <li>
-            Utilisez la méthode `String.fromCharCode()` pour convertir le code
-            ASCII aléatoire en caractère.
+            Les minuscules vont de l'ASCII 97 ('<b>a</b>') à 122 ('<b>z</b>').
+            Vous aurez besoin d'un calcul d'offset pour cibler cet intervalle.
+          </li>
+          <li>
+            Utilisez la méthode '<b>String.fromCharCode()</b>' pour convertir le
+            code ASCII aléatoire en caractère.
           </li>
         </ol>
 
@@ -107,21 +110,24 @@ display.textContent = char;</code></pre>
       <section id="length-control">
         <h2>1.3 Contrôle de la Longueur (Préparation)</h2>
         <p>
-          Ajoutez les éléments pour contrôler la longueur dans `index.html` : un
-          `&lt;label&gt;` et un `&lt;input type="number"&gt;` avec l'ID
-          `length-input` et les bornes appropriées (`min="8"`, `max="32"`).
+          Ajoutez les éléments pour contrôler la longueur dans
+          '<b>index.html</b>' : un '<b>&lt;label&gt;</b>' et un '<b
+            >&lt;input type="number"&gt;</b
+          >' avec l'ID '<b>length-input</b>' et les bornes appropriées
+          ('<b>min="8"</b>', '<b>max="32"</b>').
         </p>
         <p>
-          Ajoutez l'événement `oninput="setPasswordLength()"` à cet `input` et
-          préparez les variables dans `script.js` :
+          Ajoutez l'événement '<b>oninput="setPasswordLength()"</b>' à cet
+          'input' et préparez les variables dans '<b>script.js</b>' :
         </p>
         <ol>
           <li>
-            Déclarez la variable globale `passwordLength` (initialisée à 12).
+            Déclarez la variable globale '<b>passwordLength</b>' (initialisée à
+            12).
           </li>
           <li>
-            Créez la fonction `setPasswordLength()` qui lit la valeur de l'input
-            et met à jour `passwordLength`.
+            Créez la fonction '<b>setPasswordLength()</b>' qui lit la valeur de
+            l'input et met à jour '<b>passwordLength</b>'.
           </li>
         </ol>
 
@@ -133,7 +139,7 @@ display.textContent = char;</code></pre>
           <div class="code-content">
             <p>
               Rappelez-vous que la modification d'une variable globale dans une
-              fonction se fait sans le mot-clé `let` :
+              fonction se fait sans le mot-clé '<b>let</b>' :
             </p>
             <pre>
 <code>let passwordLength = 12; // Variable globale
@@ -164,5 +170,6 @@ function setPasswordLength() {
         </p>
       </footer>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>

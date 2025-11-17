@@ -12,7 +12,8 @@
         <h1>3. ✨ Améliorations UX Minimales</h1>
         <p>
           Cette dernière partie se concentre sur l'expérience utilisateur, en
-          fournissant un retour visuel sur la **force** du mot de passe généré.
+          fournissant un retour visuel sur la <b>force</b> du mot de passe
+          généré.
         </p>
       </header>
 
@@ -21,12 +22,12 @@
       <section id="strength-display-setup">
         <h2>3.1 Affichage de la Sécurité (HTML/JS)</h2>
         <p>
-          Ajoutez un `&lt;span&gt;` avec l'ID `strength-display` sous le mot de
-          passe généré dans `index.html`.
+          Ajoutez un '<b>&lt;span&gt;</b>' avec l'ID '<b>strength-display</b>'
+          sous le mot de passe généré dans '<b>index.html</b>'.
         </p>
         <p>
-          Créez ensuite une nouvelle fonction dans `script.js` nommée
-          `checkPasswordStrength(password)` :
+          Créez ensuite une nouvelle fonction dans '<b>script.js</b>' nommée
+          '<b>checkPasswordStrength(password)</b>' :
         </p>
         <ol>
           <li>Cette fonction doit retourner "Faible", "Moyen" ou "Fort".</li>
@@ -65,21 +66,21 @@
       <section id="integrate-strength">
         <h2>3.2 Intégration et Style Dynamique</h2>
         <p>
-          Modifiez la fin de la fonction `generatePassword()` pour appeler
-          `checkPasswordStrength()` et mettre à jour l'élément
-          `strength-display`.
+          Modifiez la fin de la fonction '<b>generatePassword()</b>' pour
+          appeler '<b>checkPasswordStrength()</b>' et mettre à jour l'élément
+          '<b>strength-display</b>'.
         </p>
         <p>
-          **Bonus :** Ajoutez un style dynamique pour que le texte de la force
-          change de couleur (Rouge pour Faible, Vert pour Fort, etc.). Vous
-          utiliserez la propriété `style.color`.
+          <b>Bonus :</b> Ajoutez un style dynamique pour que le texte de la
+          force change de couleur (Rouge pour Faible, Vert pour Fort, etc.).
+          Vous utiliserez la propriété '<b>style.color</b>'.
         </p>
 
         <!-- Bloc de code 2 : Indice pour l'intégration dans generatePassword -->
         <div class="code-step">
           <button class="toggle-button-code" onclick="toggleCode(this)">
             [ + ] Indice de syntaxe pour la mise à jour finale dans
-            `generatePassword`
+            'generatePassword'
           </button>
           <div class="code-content">
             <p>
@@ -121,5 +122,6 @@ if (strength === "Fort") {
         </p>
       </footer>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>

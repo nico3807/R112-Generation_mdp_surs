@@ -22,24 +22,25 @@
       <section id="integrate-length">
         <h2>2.1 Intégration de la Longueur</h2>
         <p>
-          Modifiez la fonction `generatePassword()` pour générer un mot de passe
-          de la longueur spécifiée par `passwordLength`.
+          Modifiez la fonction '<b>generatePassword()</b>' pour générer un mot
+          de passe de la longueur spécifiée par '<b>passwordLength</b>'.
         </p>
         <ol>
-          <li>Initialisez une chaîne `password = ""`.</li>
+          <li>Initialisez une chaîne '<b>password = ""</b>'.</li>
           <li>
-            Utilisez une **boucle `for`** qui tourne `passwordLength` fois.
+            Utilisez une <b>boucle 'for'</b> qui tourne '<b>passwordLength</b>'
+            fois.
           </li>
           <li>
             À chaque itération, générez un nouveau caractère (utilisez l'indice
-            de la partie 1) et ajoutez-le à la variable `password`.
+            de la partie 1) et ajoutez-le à la variable '<b>password</b>'.
           </li>
         </ol>
 
         <!-- Bloc de code 1 : Indice pour la boucle de longueur -->
         <div class="code-step">
           <button class="toggle-button-code" onclick="toggleCode(this)">
-            [ + ] Indice de syntaxe pour la boucle `for`
+            [ + ] Indice de syntaxe pour la boucle 'for'
           </button>
           <div class="code-content">
             <p>
@@ -63,17 +64,19 @@ document.getElementById('password-display').textContent = password;</code></pre>
       <section id="options-setup">
         <h2>2.2 Mise en Place des Options</h2>
         <p>
-          Ajoutez les trois `&lt;input type="checkbox"&gt;` à `index.html` (avec
-          les IDs et l'état initial corrects). Ajoutez ensuite la logique
-          JavaScript pour les gérer.
+          Ajoutez les trois '<b>&lt;input type="checkbox"&gt;</b>' à
+          '<b>index.html</b>' (avec les IDs et l'état initial corrects). Ajoutez
+          ensuite la logique JavaScript pour les gérer.
         </p>
         <ol>
           <li>
-            Déclarez les trois variables booléennes globales dans `script.js`.
+            Déclarez les trois variables booléennes globales dans
+            '<b>script.js</b>'.
           </li>
           <li>
-            Créez la fonction `updateOptions()` qui lit l'état **`.checked`** de
-            chaque checkbox et met à jour les variables globales.
+            Créez la fonction '<b>updateOptions()</b>' qui lit l'état
+            <b>'.checked'</b> de chaque checkbox et met à jour les variables
+            globales.
           </li>
         </ol>
 
@@ -100,24 +103,25 @@ function updateOptions() {
       <hr />
 
       <section id="source-string-logic">
-        <h2>2.3 Logique de la Chaîne Source (`allCharacters`)</h2>
+        <h2>2.3 Logique de la Chaîne Source ('allCharacters')</h2>
         <p>
           C'est l'étape la plus importante. Vous devez maintenant construire une
-          chaîne `allCharacters` dynamique qui contient tous les types de
+          chaîne '<b>allCharacters</b>' dynamique qui contient tous les types de
           caractères autorisés par l'utilisateur.
         </p>
         <ol>
           <li>
-            Déclarez trois **constantes** pour les chaînes Majuscules, Nombres
-            et Symboles.
+            Déclarez trois <b>constantes</b> pour les chaînes Majuscules,
+            Nombres et Symboles.
           </li>
           <li>
-            Dans `generatePassword()`, initialisez `allCharacters` avec les
-            minuscules (toujours incluses).
+            Dans '<b>generatePassword()</b>', initialisez '<b>allCharacters</b>'
+            avec les minuscules (toujours incluses).
           </li>
           <li>
-            Utilisez des conditions `if` pour concaténer les autres chaînes à
-            `allCharacters` si les variables booléennes sont `true`.
+            Utilisez des conditions '<b>if</b>' pour concaténer les autres
+            chaînes à '<b>allCharacters</b>' si les variables booléennes sont
+            '<b>true</b>'.
           </li>
           <li>
             Ajoutez une condition d'erreur si aucune option n'est sélectionnée.
@@ -132,7 +136,7 @@ function updateOptions() {
           <div class="code-content">
             <p>
               Déclarez d'abord les chaînes constantes (globale). Ensuite,
-              utilisez la condition `if` :
+              utilisez la condition 'if' :
             </p>
             <pre>
 <code>// Constantes (déclaration globale) :
@@ -156,10 +160,11 @@ if (allCharacters.length === 26) { // 26 = longueur des minuscules seules
       <hr />
 
       <section id="final-generation-loop">
-        <h2>2.4 Modification de la Boucle `for`</h2>
+        <h2>2.4 Modification de la Boucle 'for'</h2>
         <p>
-          Votre boucle `for` doit maintenant choisir les caractères aléatoires
-          dans la chaîne dynamique `allCharacters` (et non plus par code ASCII).
+          Votre boucle '<b>for</b>' doit maintenant choisir les caractères
+          aléatoires dans la chaîne dynamique '<b>allCharacters</b>' (et non
+          plus par code ASCII).
         </p>
 
         <!-- Bloc de code 4 : Indice pour l'index aléatoire -->
@@ -202,5 +207,6 @@ const nouveauCaractere = allCharacters[indexAleatoire];
         </p>
       </footer>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
