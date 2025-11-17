@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP Générateur - 2. Le Cœur du Générateur (Options)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>2. ⚙️ Le Cœur du Générateur (Options)</h1>
+        <p>
+          Nous allons maintenant intégrer la longueur du mot de passe et gérer
+          les options de caractères choisies par l'utilisateur (majuscules,
+          chiffres, symboles) pour construire la chaîne source de caractères.
+        </p>
+      </header>
+
+      <hr />
+
+      <section id="integrate-length">
+        <h2>2.1 Intégration de la Longueur</h2>
+        <p>
+          Modifiez la fonction `generatePassword()` pour générer un mot de passe
+          de la longueur spécifiée par `passwordLength`.
+        </p>
+        <ol>
+          <li>Initialisez une chaîne `password = ""`.</li>
+          <li>
+            Utilisez une **boucle `for`** qui tourne `passwordLength` fois.
+          </li>
+          <li>
+            À chaque itération, générez un nouveau caractère (utilisez l'indice
+            de la partie 1) et ajoutez-le à la variable `password`.
+          </li>
+        </ol>
+
+        <!-- Bloc de code 1 : Indice pour la boucle de longueur -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour la boucle `for`
+          </button>
+          <div class="code-content">
+            <p>
+              La boucle doit s'exécuter jusqu'à ce que la condition soit fausse
+              :
+            </p>
+            <pre>
+<code>let password = "";
+for (let i = 0; i < passwordLength; i++) {
+    // Génération du caractère aléatoire ici...
+    password += nouveauCaractere; 
+}
+// Afficher le résultat :
+document.getElementById('password-display').textContent = password;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="options-setup">
+        <h2>2.2 Mise en Place des Options</h2>
+        <p>
+          Ajoutez les trois `&lt;input type="checkbox"&gt;` à `index.html` (avec
+          les IDs et l'état initial corrects). Ajoutez ensuite la logique
+          JavaScript pour les gérer.
+        </p>
+        <ol>
+          <li>
+            Déclarez les trois variables booléennes globales dans `script.js`.
+          </li>
+          <li>
+            Créez la fonction `updateOptions()` qui lit l'état **`.checked`** de
+            chaque checkbox et met à jour les variables globales.
+          </li>
+        </ol>
+
+        <!-- Bloc de code 2 : Indice pour updateOptions -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour mettre à jour les booléens
+          </button>
+          <div class="code-content">
+            <p>Rappelez-vous comment lire l'état d'une checkbox :</p>
+            <pre>
+<code>let includeUppercase = true; // Déclaration globale
+
+function updateOptions() {
+    const uppercaseCheckbox = document.getElementById('include-uppercase');
+    includeUppercase = uppercaseCheckbox.checked; // Met à jour la variable globale
+
+    // Faites de même pour les chiffres et les symboles.
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="source-string-logic">
+        <h2>2.3 Logique de la Chaîne Source (`allCharacters`)</h2>
+        <p>
+          C'est l'étape la plus importante. Vous devez maintenant construire une
+          chaîne `allCharacters` dynamique qui contient tous les types de
+          caractères autorisés par l'utilisateur.
+        </p>
+        <ol>
+          <li>
+            Déclarez trois **constantes** pour les chaînes Majuscules, Nombres
+            et Symboles.
+          </li>
+          <li>
+            Dans `generatePassword()`, initialisez `allCharacters` avec les
+            minuscules (toujours incluses).
+          </li>
+          <li>
+            Utilisez des conditions `if` pour concaténer les autres chaînes à
+            `allCharacters` si les variables booléennes sont `true`.
+          </li>
+          <li>
+            Ajoutez une condition d'erreur si aucune option n'est sélectionnée.
+          </li>
+        </ol>
+
+        <!-- Bloc de code 3 : Indice pour la construction de la chaîne -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour la concaténation conditionnelle
+          </button>
+          <div class="code-content">
+            <p>
+              Déclarez d'abord les chaînes constantes (globale). Ensuite,
+              utilisez la condition `if` :
+            </p>
+            <pre>
+<code>// Constantes (déclaration globale) :
+const CHARS_MAJ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+// Dans generatePassword() :
+let allCharacters = "abcdefghijklmnopqrstuvwxyz"; // Minuscules par défaut
+
+if (includeUppercase) {
+    allCharacters += CHARS_MAJ; // Concaténation
+}
+
+// Vérification de l'erreur :
+if (allCharacters.length === 26) { // 26 = longueur des minuscules seules
+    // Afficher un message d'erreur et return;
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="final-generation-loop">
+        <h2>2.4 Modification de la Boucle `for`</h2>
+        <p>
+          Votre boucle `for` doit maintenant choisir les caractères aléatoires
+          dans la chaîne dynamique `allCharacters` (et non plus par code ASCII).
+        </p>
+
+        <!-- Bloc de code 4 : Indice pour l'index aléatoire -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour choisir un caractère dans une chaîne
+          </button>
+          <div class="code-content">
+            <p>
+              Rappelez-vous que la notation par crochet vous donne un caractère
+              à un index spécifique :
+            </p>
+            <pre>
+<code>// Formule pour obtenir un index aléatoire :
+const indexAleatoire = Math.floor(Math.random() * allCharacters.length);
+
+// Récupérer le caractère :
+const nouveauCaractere = allCharacters[indexAleatoire]; 
+
+// Ajouter à la variable 'password'...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <div class="menu-buttons">
+        <div class="back-to-menu">
+          <a href="page_1.html">← Partie précédente (Caractère Simple)</a>
+        </div>
+        <div class="back-to-menu">
+          <a href="page_3.html">→ Partie suivante (Améliorations UX)</a>
+        </div>
+      </div>
+
+      <footer>
+        <p style="text-align: center; font-size: 0.9em; color: #666">
+          © 2025 - BUT MMI Béziers - MAURIN N.<br />
+          R1.12 Développement Web
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

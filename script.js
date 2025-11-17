@@ -1,146 +1,161 @@
-// =======================================================
-// PARTIE I & II : VARIABLES GLOBALES (Q7, Q10)
-// =======================================================
-
-// Q7 : Variable pour la longueur, initialisée par défaut
+// --- VARIABLES GLOBALES DU GÉNÉRATEUR ---
 let passwordLength = 12;
 
-// Q10 : Variables booléennes pour les options, initialisées par défaut
+// Variables booléennes (initialisées selon l'état des checkboxes dans index.html)
 let includeUppercase = true;
 let includeNumbers = false;
 let includeSymbols = false;
 
-// Constantes des ensembles de caractères (Q11)
-const lowerCaseChars = "abcdefghijklmnopqrstuvwxyz";
-const upperCaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const numberChars = "0123456789";
-const symbolChars = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+// Constantes pour les caractères disponibles
+const CHARS_MIN = "abcdefghijklmnopqrstuvwxyz";
+const CHARS_MAJ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const CHARS_NUM = "0123456789";
+const CHARS_SYM = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
 
-// =======================================================
-// PARTIE I : CONTRÔLE DE LA LONGUEUR (Q7)
-// =======================================================
+// --- FONCTIONS DE CONTRÔLE (Parties 1 & 2) ---
 
 /**
- * Q7 : Met à jour la variable globale passwordLength en fonction de l'input.
+ * Lit la valeur de l'input de longueur et met à jour la variable globale.
  */
 function setPasswordLength() {
-  // Récupération de la valeur de l'input number
-  const lengthInput = document.getElementById("length-input");
-
-  // S'assurer que la valeur est un nombre et qu'elle respecte les limites
-  const newLength = parseInt(lengthInput.value);
-
-  // Mise à jour de la variable globale
-  if (!isNaN(newLength) && newLength >= 8 && newLength <= 32) {
-    passwordLength = newLength;
-  } else {
-    // Optionnel : remettre l'input à la valeur max/min si l'utilisateur saisit n'importe quoi
-    lengthInput.value = passwordLength;
-  }
+  const input = document.getElementById("length-input");
+  // Mettre à jour la variable globale (sans 'let')
+  passwordLength = parseInt(input.value);
 }
 
-// =======================================================
-// PARTIE II : CONTRÔLE DES OPTIONS (Q10)
-// =======================================================
-
 /**
- * Q10 : Met à jour les variables booléennes globales en fonction de l'état des checkboxes.
+ * Lit l'état des checkboxes et met à jour les variables booléennes globales.
  */
 function updateOptions() {
-  // Lecture de l'état "checked" des inputs
   includeUppercase = document.getElementById("include-uppercase").checked;
   includeNumbers = document.getElementById("include-numbers").checked;
   includeSymbols = document.getElementById("include-symbols").checked;
+
+  // Après toute modification d'option, on peut relancer une génération
+  // pour que l'utilisateur voie l'impact (Optionnel)
+  generatePassword();
 }
 
-// =======================================================
-// PARTIE I & II : FONCTION DE GÉNÉRATION PRINCIPALE (Q4, Q5, Q8, Q12, Q13)
-// =======================================================
+// --- FONCTION PRINCIPALE DE GÉNÉRATION (Parties 1 & 2) ---
 
 /**
- * Q4, Q5, Q8, Q12, Q13 : Génère un mot de passe en fonction des options et de la longueur.
+ * Génère un mot de passe basé sur la longueur et les options choisies.
  */
 function generatePassword() {
-  // --- Q12 : Construction de la chaîne source dynamique ---
+  // Les minuscules sont la base de la chaîne de caractères
+  let allCharacters = CHARS_MIN;
 
-  // Commence toujours par les minuscules (chaîne de base)
-  let allCharacters = lowerCaseChars;
-
-  // Ajout des options si les variables booléennes sont TRUE
+  // Construction conditionnelle de la chaîne source (Q3)
   if (includeUppercase) {
-    allCharacters += upperCaseChars;
+    allCharacters += CHARS_MAJ;
   }
   if (includeNumbers) {
-    allCharacters += numberChars;
+    allCharacters += CHARS_NUM;
   }
   if (includeSymbols) {
-    allCharacters += symbolChars;
+    allCharacters += CHARS_SYM;
   }
 
-  // Sécurité : vérifier qu'il y a des caractères à choisir
-  if (allCharacters.length === 0) {
-    document.getElementById("password-display").innerHTML =
-      "ERREUR : Aucune option de caractère n'est sélectionnée.";
-    document.getElementById("strength-display").innerHTML = "N/A";
+  // Vérification de l'erreur si aucune option n'est sélectionnée (Q3)
+  if (allCharacters.length === CHARS_MIN.length) {
+    document.getElementById("password-display").textContent =
+      "Erreur : Choisissez au moins une option !";
+    document.getElementById("strength-display").textContent = "Force : N/A";
+    document.getElementById("strength-display").style.color = "#888";
     return;
   }
 
-  // --- Q8 & Q13 : Boucle de génération ---
+  // Génération du mot de passe (Q2)
   let password = "";
-
-  // Boucle 'passwordLength' fois (Q8)
   for (let i = 0; i < passwordLength; i++) {
-    // Choix d'un index aléatoire dans la chaîne dynamique 'allCharacters' (Q13)
-    const randomIndex = Math.floor(Math.random() * allCharacters.length);
+    // Choix d'un index aléatoire dans la chaîne dynamique allCharacters
+    const indexAleatoire = Math.floor(Math.random() * allCharacters.length);
 
-    // Ajout du caractère correspondant à l'index
-    password += allCharacters[randomIndex];
+    // Ajout du caractère correspondant
+    password += allCharacters[indexAleatoire];
   }
 
-  // Affichage du mot de passe final (Q4)
-  document.getElementById("password-display").innerHTML = password;
+  // Affichage du mot de passe
+  document.getElementById("password-display").textContent = password;
 
-  // --- Q16 : Mise à jour de l'affichage de la force ---
-  checkPasswordStrength(password);
+  // Partie 3. Intégration de la force
+  const strength = checkPasswordStrength(password);
+  const strengthDisplay = document.getElementById("strength-display");
+
+  strengthDisplay.textContent = "Force : " + strength;
+
+  // Style dynamique (Bonus)
+  if (strength === "Fort") {
+    strengthDisplay.style.color = "green";
+  } else if (strength === "Moyen") {
+    strengthDisplay.style.color = "orange";
+  } else {
+    strengthDisplay.style.color = "red";
+  }
 }
 
-// =======================================================
-// PARTIE III : SÉCURITÉ ET UX (Q15, Q16)
-// =======================================================
+// --- FONCTION D'ANALYSE DE LA FORCE (Partie 3) ---
 
 /**
- * Q15 : Évalue la force du mot de passe généré.
- * @param {string} password - Le mot de passe à évaluer.
+ * Évalue la force du mot de passe selon des critères simples.
+ * @param {string} password Le mot de passe généré.
+ * @returns {string} "Faible", "Moyen" ou "Fort".
  */
 function checkPasswordStrength(password) {
-  let strength = "Faible";
-  let color = "red";
+  const length = password.length;
 
-  // Q15 : Compter le nombre d'options utilisées
+  // Compte le nombre d'options utilisées (Q3)
   let optionsCount = 0;
   if (includeUppercase) optionsCount++;
   if (includeNumbers) optionsCount++;
   if (includeSymbols) optionsCount++;
 
-  // Logique de force (simplifiée)
-  if (password.length >= 16 && optionsCount >= 3) {
-    // Fort : Longueur >= 16 ET au moins 3 options utilisées
-    strength = "Fort";
-    color = "green";
-  } else if (password.length >= 10 && optionsCount >= 2) {
-    // Moyen : Longueur >= 10 ET au moins 2 options utilisées
-    strength = "Moyen";
-    color = "orange";
+  // Critères (Q3)
+  if (length >= 16 && optionsCount >= 3) {
+    return "Fort";
   }
-  // Sinon, reste "Faible" (défini au début)
 
-  // Q16 : Mise à jour de l'affichage de la force et de la couleur
-  const strengthDisplay = document.getElementById("strength-display");
-  strengthDisplay.innerHTML = strength;
-  strengthDisplay.style.color = color;
+  if (length < 10 && optionsCount < 2) {
+    return "Faible";
+  }
+
+  return "Moyen"; // Tous les autres cas
 }
 
-// Initialisation au chargement de la page pour les variables
-// S'assurer que les options et la longueur sont correctement lues au départ
-setPasswordLength();
-updateOptions();
+// --- FONCTION PÉDAGOGIQUE POUR LE MENU (Gestion des blocs de code) ---
+
+/**
+ * Fonction JavaScript appelée par le bouton pour déployer/rétracter les blocs de code.
+ * Elle utilise la propriété 'originalDescription' pour restaurer correctement le titre.
+ */
+function toggleCode(button) {
+  // 1. Stocker le texte descriptif initial (ex: "Indice de syntaxe...")
+  if (!button.originalDescription) {
+    button.originalDescription = button.textContent.substring(4).trim();
+  }
+
+  // 2. Sélectionne le div.code-content (élément masqué)
+  const content = button.nextElementSibling;
+
+  // 3. Bascule la classe CSS 'is-expanded'
+  content.classList.toggle("is-expanded");
+
+  // 4. Mise à jour du texte du bouton [+] ou [-]
+  if (content.classList.contains("is-expanded")) {
+    button.textContent = "[ - ] Masquer le code";
+  } else {
+    // Rétablit le [+] et la description stockée
+    button.textContent = "[ + ] " + button.originalDescription;
+  }
+}
+
+// Initialisation au chargement de la page
+// Lance le setPasswordLength et updateOptions pour initialiser les variables
+window.onload = function () {
+  if (document.getElementById("length-input")) {
+    setPasswordLength();
+    updateOptions();
+  }
+  // Génère un premier mot de passe pour que la page ne soit pas vide
+  generatePassword();
+};

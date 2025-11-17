@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP Générateur - 3. Améliorations UX Minimales</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>3. ✨ Améliorations UX Minimales</h1>
+        <p>
+          Cette dernière partie se concentre sur l'expérience utilisateur, en
+          fournissant un retour visuel sur la **force** du mot de passe généré.
+        </p>
+      </header>
+
+      <hr />
+
+      <section id="strength-display-setup">
+        <h2>3.1 Affichage de la Sécurité (HTML/JS)</h2>
+        <p>
+          Ajoutez un `&lt;span&gt;` avec l'ID `strength-display` sous le mot de
+          passe généré dans `index.html`.
+        </p>
+        <p>
+          Créez ensuite une nouvelle fonction dans `script.js` nommée
+          `checkPasswordStrength(password)` :
+        </p>
+        <ol>
+          <li>Cette fonction doit retourner "Faible", "Moyen" ou "Fort".</li>
+          <li>Utilisez les critères simples suivants pour définir la force.</li>
+        </ol>
+
+        <!-- Bloc de code 1 : Indice pour checkPasswordStrength -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour le squelette de la fonction de
+            vérification
+          </button>
+          <div class="code-content">
+            <p>Le corps de votre fonction de vérification commencera par :</p>
+            <pre>
+<code>function checkPasswordStrength(password) {
+    // Combien d'options sont utilisées ?
+    let optionsCount = 0;
+    if (includeUppercase) optionsCount++;
+    // Ajoutez les conditions pour les autres options...
+
+    const length = password.length;
+
+    // Utilisez des if/else if/else pour retourner la force :
+    if (length >= 16 && optionsCount >= 3) {
+        return "Fort";
+    }
+    // Ajoutez ensuite la condition "Faible", puis "Moyen"
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="integrate-strength">
+        <h2>3.2 Intégration et Style Dynamique</h2>
+        <p>
+          Modifiez la fin de la fonction `generatePassword()` pour appeler
+          `checkPasswordStrength()` et mettre à jour l'élément
+          `strength-display`.
+        </p>
+        <p>
+          **Bonus :** Ajoutez un style dynamique pour que le texte de la force
+          change de couleur (Rouge pour Faible, Vert pour Fort, etc.). Vous
+          utiliserez la propriété `style.color`.
+        </p>
+
+        <!-- Bloc de code 2 : Indice pour l'intégration dans generatePassword -->
+        <div class="code-step">
+          <button class="toggle-button-code" onclick="toggleCode(this)">
+            [ + ] Indice de syntaxe pour la mise à jour finale dans
+            `generatePassword`
+          </button>
+          <div class="code-content">
+            <p>
+              Juste après avoir affiché le mot de passe, ajoutez le code suivant
+              :
+            </p>
+            <pre>
+<code>// 1. Appeler la vérification :
+const strength = checkPasswordStrength(password);
+const strengthDisplay = document.getElementById('strength-display');
+
+// 2. Afficher la force :
+strengthDisplay.textContent = 'Force : ' + strength;
+
+// 3. Bonus : Style dynamique
+if (strength === "Fort") {
+    strengthDisplay.style.color = "green";
+}
+// Ajoutez les conditions pour Moyen et Faible.</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <div class="menu-buttons">
+        <div class="back-to-menu">
+          <a href="page_2.html">← Partie précédente (Le Cœur du Générateur)</a>
+        </div>
+        <div class="back-to-menu">
+          <a href="index.html">↑ Retour au Menu du TP</a>
+        </div>
+      </div>
+
+      <footer>
+        <p style="text-align: center; font-size: 0.9em; color: #666">
+          © 2025 mot-clé BUT MMI Béziers - MAURIN N.<br />
+          R1.12 Développement Web
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

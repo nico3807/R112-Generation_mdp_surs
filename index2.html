@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP Génération de mdp sûrs</title>
+    <link rel="stylesheet" href="style2.css" />
+  </head>
+  <body>
+    <h1>🔒 Générateur de Mots de Passe</h1>
+
+    <div id="generator-box">
+      <h2>Mot de passe généré :</h2>
+      <span id="password-display">*** MOT DE PASSE ***</span>
+
+      <hr />
+
+      <div class="control-group">
+        <label for="length-input">Longueur du mot de passe (8-32) :</label>
+        <input
+          type="number"
+          id="length-input"
+          min="8"
+          max="32"
+          value="12"
+          oninput="setPasswordLength()"
+        />
+      </div>
+
+      <hr />
+
+      <h2>Options :</h2>
+      <div class="options-group">
+        <div>
+          <input
+            type="checkbox"
+            id="include-uppercase"
+            checked
+            onchange="updateOptions()"
+          />
+          <label for="include-uppercase">Inclure des Majuscules (A-Z)</label>
+        </div>
+        <div>
+          <input
+            type="checkbox"
+            id="include-numbers"
+            onchange="updateOptions()"
+          />
+          <label for="include-numbers">Inclure des Chiffres (0-9)</label>
+        </div>
+        <div>
+          <input
+            type="checkbox"
+            id="include-symbols"
+            onchange="updateOptions()"
+          />
+          <label for="include-symbols">Inclure des Symboles (!@#...)</label>
+        </div>
+      </div>
+
+      <hr />
+
+      <button onclick="generatePassword()">Générer le Mot de Passe</button>
+
+      <p>Force du mot de passe : <span id="strength-display">---</span></p>
+    </div>
+    <footer>
+      <p>© 2025 - BUT MMI Béziers - MAURIN N.</p>
+      <p>R1.12 Développement Web</p>
+    </footer>
+    <script src="script2.js"></script>
+  </body>
+</html>

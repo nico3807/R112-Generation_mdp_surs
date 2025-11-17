@@ -3,19 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TP Génération de mdp sûrs</title>
+    <title>TP - Générateur de Mots de Passe Sûrs</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>🔒 Générateur de Mots de Passe</h1>
+    <header class="header">
+      <h1>TP Générateur de Mot de Passe Sûr</h1>
+      <p>R1.12 Développement Web - BUT MMI Béziers</p>
+    </header>
 
-    <div id="generator-box">
-      <h2>Mot de passe généré :</h2>
-      <span id="password-display">*** MOT DE PASSE ***</span>
-
+    <div class="container">
+      <page2
+        >🧭 Maîtriser le DOM, les boucles et les conditions en
+        JavaScript.</page2
+      >
       <hr />
 
-      <div class="control-group">
+      <!-- Générateur Intégré (Pour Test/Démonstration) -->
+      <section class="generator-box">
+        <h2>Mot de Passe Généré</h2>
+
+        <!-- Élément d'affichage du résultat -->
+        <span id="password-display">*** MOT DE PASSE ***</span>
+
+        <!-- Affichage de la sécurité -->
+        <span id="strength-display">---</span>
+
+        <hr />
+
+        <!-- Longueur du mot de passe (Partie 1) -->
         <label for="length-input">Longueur du mot de passe (8-32) :</label>
         <input
           type="number"
@@ -25,49 +41,97 @@
           value="12"
           oninput="setPasswordLength()"
         />
-      </div>
+
+        <!-- Options de caractères (Partie 2) -->
+        <div class="options-group">
+          <h3>Options de Caractères :</h3>
+
+          <label
+            ><input
+              type="checkbox"
+              id="include-uppercase"
+              checked
+              onchange="updateOptions()"
+            />
+            Inclure les Majuscules (A-Z)</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="include-numbers"
+              onchange="updateOptions()"
+            />
+            Inclure les Chiffres (0-9)</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="include-symbols"
+              onchange="updateOptions()"
+            />
+            Inclure les Symboles (!@#...)</label
+          >
+        </div>
+
+        <!-- Bouton de génération -->
+        <button onclick="generatePassword()" class="generate-btn">
+          Générer
+        </button>
+      </section>
 
       <hr />
 
-      <h2>Options :</h2>
-      <div class="options-group">
-        <div>
-          <input
-            type="checkbox"
-            id="include-uppercase"
-            checked
-            onchange="updateOptions()"
-          />
-          <label for="include-uppercase">Inclure des Majuscules (A-Z)</label>
-        </div>
-        <div>
-          <input
-            type="checkbox"
-            id="include-numbers"
-            onchange="updateOptions()"
-          />
-          <label for="include-numbers">Inclure des Chiffres (0-9)</label>
-        </div>
-        <div>
-          <input
-            type="checkbox"
-            id="include-symbols"
-            onchange="updateOptions()"
-          />
-          <label for="include-symbols">Inclure des Symboles (!@#...)</label>
-        </div>
-      </div>
+      <!-- Menu du TP -->
+      <ul class="nav-menu">
+        <li>
+          <a href="page_1.html">
+            <p class="menu-title">1. 🛠️ Mise en Place et Caractère Simple</p>
+            <p class="menu-subtitle">
+              Structure HTML, fonction `generatePassword()` et génération d'un
+              caractère aléatoire.
+            </p>
+          </a>
+        </li>
+        <li>
+          <a href="page_2.html">
+            <p class="menu-title">2. ⚙️ Le Cœur du Générateur (Options)</p>
+            <p class="menu-subtitle">
+              Gestion de la longueur, des checkboxes et construction de la
+              chaîne de caractères source.
+            </p>
+          </a>
+        </li>
+        <li>
+          <a href="page_3.html">
+            <p class="menu-title">3. ✨ Améliorations UX Minimales</p>
+            <p class="menu-subtitle">
+              Affichage de la force du mot de passe (Fort / Faible) avec style
+              dynamique.
+            </p>
+          </a>
+        </li>
+      </ul>
 
       <hr />
 
-      <button onclick="generatePassword()">Générer le Mot de Passe</button>
-
-      <p>Force du mot de passe : <span id="strength-display">---</span></p>
+      <div class="exemple-menu">
+        <a
+          href="https://nico3807.github.io/R112-Generation_mdp_surs/"
+          target="_blank"
+        >
+          Voir le Rendu Attendu du TP
+        </a>
+      </div>
     </div>
+
     <footer>
-      <p>© 2025 - BUT MMI Béziers - MAURIN N.</p>
-      <p>R1.12 Développement Web</p>
+      <p style="text-align: center; font-size: 0.9em; color: #666">
+        © 2025 - BUT MMI Béziers - MAURIN N.<br />
+        R1.12 Développement Web
+      </p>
     </footer>
+
+    <!-- Liaison du script JS pour le générateur et la bascule de code -->
     <script src="script.js"></script>
   </body>
 </html>
